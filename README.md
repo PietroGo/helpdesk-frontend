@@ -1,16 +1,78 @@
-# React + Vite
+# Helpdesk Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interface web do sistema de helpdesk multiempresa. Consome a API do
+repositório [helpdesk-api](https://github.com/PietroGo/helpdesk-api):
+cada empresa cadastrada tem seus usuários e tickets, e o administrador
+acompanha o andamento dos chamados.
 
-Currently, two official plugins are available:
+## Telas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Login](docs/login.png)
+![Lista de tickets](docs/lista.png)
+![Detalhe do ticket](docs/detalhe.png)
 
-## React Compiler
+## Tecnologias
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Tecnologia   |                                  Uso no projeto                                       |
+|--------------|---------------------------------------------------------------------------------------|
+| React 19     | Interface em componentes                                                              |
+|    Vite      | Servidor de desenvolvimento e build                                                   |
+| React Router | Navegação entre telas e rotas protegidas                                              |
+| jwt-decode   | Lê o perfil do usuário no token, para mostrar o seletor de status só ao administrador |
+|    fetch     | Requisições à API                                                                     |
+|     CSS      | Estilos globais com variáveis CSS, sem biblioteca de componentes                      |
 
-## Expanding the ESLint configuration
+## Funcionalidades
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Cadastro de empresa, login e logout
+- Recuperação e redefinição de senha por link com token
+- Rotas privadas: sem token, a pessoa é enviada ao login
+- Lista de tickets com status e prioridade
+- Criação de ticket e página de detalhe com comentários
+- Troca de status disponível apenas para administradores
+
+## Como o código está organizado
+
+```
+src/
+├── pages/        telas completas (Login, Register, TicketList, TicketDetail...)
+├── components/   peças reutilizadas (ProtectedRoute, LogoutButton)
+├── services/     toda a comunicação com a API (authService, ticketService)
+├── utils/        textos de exibição de status e prioridade
+├── App.jsx       definição das rotas
+└── index.css     estilos globais e variáveis de cor
+```
+
+## Como rodar
+
+O backend precisa estar rodando em http://localhost:3000. As instruções
+estão no repositório [helpdesk-api](https://github.com/PietroGo/helpdesk-api).
+
+1. Clone o repositório e entre na pasta
+2. `npm install`
+3. `npm run dev` (abre em http://localhost:5173)
+
+## Decisões técnicas
+
+### Chamadas à API isoladas em `services/`
+- Por quê: as telas só chamam funções como `getTickets()` e não sabem de URL, método HTTP nem cabeçalhos. Se o endereço da API mudar, a mudança é em um arquivo só.
+- Custo: um arquivo a mais pra manter e um nível de indireção.
+
+### Esconder o seletor de status não é segurança
+- Por quê: o seletor aparece só para administrador, lendo o perfil do token, mas isso é conveniência visual. Quem barra de verdade é o backend, que confere o perfil em cada requisição.
+
+### Token no `localStorage`
+- Por quê: é simples e mantém a pessoa logada ao recarregar a página.
+- Custo: um script malicioso na página conseguiria ler o token (XSS). A alternativa mais segura seria um cookie `httpOnly`, definido pelo backend.
+
+### `ProtectedRoute` confere só se existe token
+- Por quê: evita mostrar telas privadas para quem não entrou.
+- Limite: ele não verifica se o token ainda é válido. Com o token expirado, a pessoa entra na tela e vê um erro em vez de ser mandada ao login.
+
+## Limitações e próximos passos
+
+- A URL do backend está fixa no código (vira variável de ambiente no deploy).
+- Token expirado mostra erro em vez de redirecionar ao login.
+- Não há tela para o administrador cadastrar usuários (a rota existe na API).
+- Sem testes automatizados e sem paginação na lista.
+- O botão de enviar não é desativado durante a requisição, então cliques repetidos enviam duas vezes.

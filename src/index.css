@@ -1,6 +1,6 @@
 /* Variaveis globais */
 :root {
-  --color-bg: #f4f6fb;          /* fundo da página */
+  --color-bg: #3055ac;          /* fundo da página */
   --color-surface: #ffffff;     /* fundo dos cartões */
   --color-text: #1f2937;        /* texto principal */
   --color-muted: #6b7280;       /* texto secundário */
@@ -88,6 +88,7 @@ input:focus, textarea:focus, select:focus {
   justify-content: space-between; /* espaço entre os elementos */
   align-items: center;            /* alinha verticalmente */
   margin-bottom: 16px;
+  color: white
 }
 
 /* Lista sem bolinhas e sem recuo */
@@ -104,6 +105,7 @@ input:focus, textarea:focus, select:focus {
   display: block; /* faz o link ocupar o cartão inteiro e empurrar os vizinhos */
   text-decoration: none;  /* tira o sublinhado */
   color: inherit;         /* tira o roxo/azul de link */
+  
 }
 
 .ticket-item:hover {
@@ -153,7 +155,7 @@ a.btn {
 }
 
 .coment {
-  background: var(--color-bg);  /* fundo levemente cinza, para destacar dentro do cartão */
+  background: var(--color-soft);  /* fundo levemente cinza, para destacar dentro do cartão */
   border-radius: 8px;
   padding: 10px 12px;
 }
@@ -166,11 +168,10 @@ textarea{
   resize: vertical;
 }
 
-/* Botão "secundário": só a borda azul, sem preenchimento
-   usado em ações que não são a principal da tela, como voltar */
+/* Botão "secundário" */
 
 .btn-secondary {
-  background: transparent;
+  background: var(--color-surface);
   color: var(--color-primary);
   border: 1px solid var(--color-primary);
 }
@@ -189,4 +190,8 @@ textarea{
 
 .form-links a {
   color: var(--color-primary);
+}
+
+.ticket-item strong {
+  margin-right: 8px; /* espaço entre o título e a prioridade */
 }
