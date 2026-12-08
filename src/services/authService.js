@@ -1,9 +1,8 @@
 // jwtDecode é uma biblioteca que permite decodificar tokens JWT para extrair informações do payload
 import { jwtDecode } from 'jwt-decode'
+import { API_URL } from './config.js' // importa a URL da API do arquivo de configuração
 
 
-//url base da API do backend, rodando na porta 30000
-const API_URL = 'http://localhost:3000'
 
 //função assíncrona para fazer login do usuário na API
 //Recebe email e senha como parâmetros, retorna o token JWT se o login for bem-sucedido

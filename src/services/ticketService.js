@@ -1,5 +1,4 @@
-//URL base da API backend
-const API_URL = 'http://localhost:3000'
+import { API_URL } from './config.js' // importa a URL da API do arquivo de configuração
 
 // Função para criar um novo ticket
 export async function createTicket(ticketData) {

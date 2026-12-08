@@ -15,7 +15,7 @@ acompanha o andamento dos chamados.
 
 | Tecnologia   |                                  Uso no projeto                                       |
 |--------------|---------------------------------------------------------------------------------------|
-| React 19     | Interface em componentes                                                              |
+| React        | Interface em componentes                                                              |
 |    Vite      | Servidor de desenvolvimento e build                                                   |
 | React Router | Navegação entre telas e rotas protegidas                                              |
 | jwt-decode   | Lê o perfil do usuário no token, para mostrar o seletor de status só ao administrador |
